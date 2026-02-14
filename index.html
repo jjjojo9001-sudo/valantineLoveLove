@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Website Full of My Love For You 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- เพิ่ม YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <style>
+        body {
+            font-family: 'Mali', cursive;
+            background-color: #fff5f5;
+            overflow-x: hidden;
+            color: #5a4a4a;
+        }
+        .font-handwriting {
+            font-family: 'Itim', cursive;
+        }
+        .page {
+            display: none;
+            min-height: 100vh;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+        .bg-pastel-pink { background-color: #ffd1dc; }
+        .bg-pastel-cream { background-color: #fff9e6; }
+        
+        /* Animation Effects */
+        .fade-in { animation: fadeIn 1.5s ease-in forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+      .heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp 3s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: #ffb7c5;
+            top: 0;
+            z-index: -1;
+        }
+
+        /* Typewriter Cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #5a4a4a;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes floatHint {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-hint {
+            animation: floatHint 1.5s ease-in-out infinite;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 🔙 Back Button -->
+    <button id="backBtn"
+        onclick="goBack()"
+        class="fixed bottom-6 left-4 z-[20] bg-white/70 backdrop-blur px-4 py-2 rounded-full shadow-md hover:bg-white transition hidden">
+        ⬅ ย้อนกลับ
+    </button>
+
+
+    <!-- YouTube Player ซ่อนไว้เบื้องหลัง -->
+    <div id="youtubeContainer" style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
+        <div id="youtubePlayer"></div>
+    </div>
+
+    <!-- Overlay Music Control -->
+    <div id="musicToggle" class="fixed top-4 right-4 z-[100] bg-white/50 p-2 rounded-full cursor-pointer hover:bg-white/80 transition shadow-sm">
+        <span id="musicIcon">🔇</span>
+    </div>
+
+    <!-- 1️⃣ หน้าแรก - ด่านแรกของหัวใจ -->
+    <section id="page1" class="page active flex-col items-center justify-center relative p-6 text-center">
+        <!-- ใส่ URL รูปคู่ของคุณที่นี่ -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                 class="w-full h-full object-cover blur-sm opacity-40" alt="Couple Background">
+        </div>
+        <div class="z-10 bg-white/30 p-8 rounded-3xl backdrop-blur-md border border-white/50 shadow-xl max-w-lg">
+            <h2 class="text-2xl md:text-4xl font-bold mb-6 text-pink-600">สุขสันต์วันวาเลนไทน์นะ</h2>
+            <p class="text-l mb-8">เป็นของขวัญชิ้นเล็กๆน้อยๆที่ตั้งใจทำขึ้นมา เผื่อว่าจะทำให้ลูกสาวใครสักคนยิ้มได้บ้างในวันพิเศษแบบนี้ 😊💖</p>
+            <button onclick="navigateTo('page2')" class="bg-pink-500 hover:bg-pink-600 text-white px-10 py-4 rounded-full text-l shadow-lg transform transition hover:scale-105">
+                👉 มีอารายอยากจะบอก
+            </button>
+        </div>
+    </section>
+
+    <!-- 2️⃣ หน้า "เธอรู้ไหมว่าเธอสำคัญแค่ไหน" -->
+    <section id="page2" class="page flex-col items-center justify-center p-6 text-center bg-pastel-pink">
+        <div class="max-w-2xl">
+            <div id="typewriter" class="text-2xl md:text-3xl leading-relaxed font-handwriting min-h-[150px]"></div>
+            <button id="btn2" onclick="navigateTo('page3')" class="mt-12 opacity-0 bg-white text-pink-500 hover:bg-pink-50 px-8 py-3 rounded-full text-lg shadow-md transition-opacity duration-1000">
+                💌 อยากรู้ไหมว่ามีอาไรต่อจากนี้อีกกก
+            </button>
+        </div>
+    </section>
+
+    <!-- 3️⃣ หน้าเหตุผลที่รัก -->
+    <section id="page3" class="page flex-col items-center justify-start p-6 pt-12 bg-pastel-cream">
+        <h2 class="text-3xl font-bold mb-10 text-pink-600">เหตุผลและมุมเล็กๆที่รู้สึกชอบบ...</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl px-4">
+            <!-- Box 1 -->
+            <div onclick="openBox(this, 'เอาจริงคือแพ้ความบ๊องๆกวนๆไปเรื่อยของพรีมมาก คนอะไรชอบขี้โม้ด้วย แล้วเวลาพรีมหัวเราะคือที่สุด5555 สีหน้ามันตลกน่าเอ็นดูมาก คนอะไรเส้นตื้นแบบนิดเดียวก็ขำยาวแล้ว')" class="cursor-pointer bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center min-h-[100px] border-2 border-dashed border-pink-200">
+                <span class="text-xl text-pink-400 font-bold">เหตุผลข้อที่ 1</span>
+            </div>
+            <!-- Box 2 -->
+            <div onclick="openBox(this, 'เวลาคุยกันโจ้รู้สึกได้ว่าไม่ได้เป็นฝ่ายชวนคุยอยู่คนเดียว พรีมเองก็คุยถามกลับและใส่ใจบทสนทนาเหมือนกัน ถึงจะเป็นจุดเล็กๆน้อยๆก็เถอะ 😊')" class="cursor-pointer bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center min-h-[100px] border-2 border-dashed border-pink-200">
+                <span class="text-xl text-pink-400 font-bold">เหตุผลข้อที่ 2</span> 
+            </div>
+            <!-- Box 3 -->
+            <div onclick="openBox(this, 'ชอบความกล้าลุยของพรีมอ่ะ รู้ว่าการเดินป่ามันเหนื่อย แต่พรีมก็ยังพร้อมจะเดินไปด้วยกันเสมอ')" class="cursor-pointer bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center min-h-[100px] border-2 border-dashed border-pink-200">
+                <span class="text-xl text-pink-400 font-bold">เหตุผลข้อที่ 3</span>
+            </div>
+            <!-- Box 4 -->
+            <div onclick="openBox(this, 'ชอบในความแฟร์และไม่เอาเปรียบกันอะ อันนี้น่ารักมากก')" class="cursor-pointer bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center min-h-[100px] border-2 border-dashed border-pink-200">
+                <span class="text-xl text-pink-400 font-bold">เหตุผลข้อที่ 4</span>
+            </div>
+        </div>
+        <button onclick="navigateTo('page4')" class="mt-12 bg-pink-400 text-white px-8 py-3 rounded-full text-lg shadow-md hover:bg-pink-500 transition">
+            📸 ไปดูความทรงจำของเรากัน
+        </button>
+    </section>
+
+    <!-- 4️⃣ หน้าไทม์ไลน์ความรัก -->
+    <section id="page4" class="page flex-col items-center  justify-start p-6 bg-white overflow-y-auto">
+        
+        <h2 class="text-3xl font-bold mb-12 text-pink-600">ไทม์ไลน์ความทรงจำของเรา</h2>
+        
+        <div class="relative w-full max-w-2xl space-y-12 pb-20">
+            <!-- Item 1 -->
+            <div class="fade-in flex flex-col items-center md:flex-row gap-6 relative">
+                <!-- 🔽 ตัวชี้ให้กดดูรูป (อยู่นอกวงกลมแล้ว) -->
+                <div class="absolute left-8 top-0 flex flex-col items-center animate-hint pointer-events-none z-20">
+                    <span class="text-xs bg-white/90 px-2 py-1 rounded-full shadow text-pink-600 font-semibold whitespace-nowrap">
+                        กดดูรูปเพิ่มเติม 💖
+                    </span>
+                    <span class="text-2xl">👇</span>
+                </div>
+                <!-- รูป -->
+                <div class="w-32 h-32 rounded-full bg-pink-100 flex-shrink-0 flex items-center justify-center border-4 border-pink-200 overflow-hidden">
+                   <img src="img/messageImage_1770740796485.jpg"
+                        class="w-full h-full object-cover cursor-pointer hover:scale-110 transition"
+                        onclick="openGallery([
+                            'img/792430562.076217.mp4',
+                        ], 0)">
+                </div>
+                <!-- ข้อความ -->
+                <div class="bg-pink-50 p-6 rounded-2xl shadow-sm border border-pink-100 flex-1">
+                    <h3 class="font-bold text-lg text-pink-700">1 เดทแรกที่เจอกัน (ดูหนังผี🤣💀)</h3>
+                    <p>"วันนั้นตื่นเต้นมากกกเพราะเจอครั้งแรก5555 มาดูหนังด้วยกันและเป็นโมเมนต์ที่น่ารักสุดๆของวันนั้นเลย"</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="fade-in flex flex-col items-center md:flex-row-reverse gap-6 relative">
+
+                <!-- 🔽 ตัวชี้ให้กดดูรูป (ชี้ไปทางขวา) -->
+                <div class="absolute right-8 top-0 flex flex-col items-center animate-hint pointer-events-none z-20">
+                    <span class="text-xs bg-white/90 px-2 py-1 rounded-full shadow text-pink-600 font-semibold whitespace-nowrap">
+                        กดดูรูปเพิ่มเติม 💖
+                    </span>
+                    <span class="text-2xl">👇</span>
+                </div>
+
+                <!-- รูป -->
+                <div class="w-32 h-32 rounded-full bg-pink-100 flex-shrink-0 flex items-center justify-center border-4 border-pink-200 overflow-hidden">
+                    <img src="img/S__60309528.jpg"
+                        class="w-full h-full object-cover cursor-pointer hover:scale-110 transition"
+                        onclick="openGallery([
+                            'img/S__60309528.jpg',
+                            'img/S__60309533.jpg',
+                            'img/S__60309526.jpg',
+                            'img/S__60309527.jpg'
+                        ], 0)">
+                </div>
+
+                <!-- ข้อความ -->
+                <div class="bg-pink-50 p-6 rounded-2xl shadow-sm border border-pink-100 flex-1">
+                    <h3 class="font-bold text-lg text-pink-700">2 เดทที่ฉองง</h3>
+                    <p>"เราไปคาเฟ่ด้วยกันและวาดภาพตกแต่งหน้าเค้ก แต่เหตุการณ์วันนั้นโจ้ลืมภาพวาดโคตรเสียดายเลยอุส่าวาดน้องพายว่าจะให้พรีมแล้วแท้ๆ😂 และช่วงเย็นเราก็ไปกินข้าวด้วยกัน (มีคนแทะปูด้วยแหละวันนั้น🤣)"</p>
+                </div>
+            </div>
+
+
+           <div class="relative w-full max-w-2xl space-y-12 pb-20">
+                <!-- Item 1 -->
+            <div class="fade-in flex flex-col items-center md:flex-row gap-6 relative">
+                <!-- 🔽 ตัวชี้ให้กดดูรูป (อยู่นอกวงกลมแล้ว) -->
+                <div class="absolute left-8 top-0 flex flex-col items-center animate-hint pointer-events-none z-20">
+                    <span class="text-xs bg-white/90 px-2 py-1 rounded-full shadow text-pink-600 font-semibold whitespace-nowrap">
+                        กดดูรูปเพิ่มเติม 💖
+                    </span>
+                    <span class="text-2xl">👇</span>
+                </div>
+                <!-- รูป -->
+                <div class="w-32 h-32 rounded-full bg-pink-100 flex-shrink-0 flex items-center justify-center border-4 border-pink-200 overflow-hidden">
+                      <img src="img/S__60309506.jpg"
+                        class="w-full h-full object-cover cursor-pointer hover:scale-110 transition"
+                        onclick="openGallery([
+                            'img/S__60309506.jpg',
+                            'img/792429985.764576.mp4',
+                            'img/792429985.855426.mp4'
+                        ], 0)">
+                </div>
+                <!-- ข้อความ -->
+                <div class="bg-pink-50 p-6 rounded-2xl shadow-sm border border-pink-100 flex-1">
+                    <h3 class="font-bold text-lg text-pink-700">3 วันรับปริญญาของบัณฑิตป้ายแดง</h3>
+                    <p>"วันนั้นโจ้ตั้งใจไปยินดีด้วย เป็นช่วงเวลาสั้นๆ"</p>
+                </div>
+            </div>
+
+             <!-- Item 2 -->
+            <div class="fade-in flex flex-col items-center md:flex-row-reverse gap-6 relative">
+
+                <!-- 🔽 ตัวชี้ให้กดดูรูป (ชี้ไปทางขวา) -->
+                <div class="absolute right-8 top-0 flex flex-col items-center animate-hint pointer-events-none z-20">
+                    <span class="text-xs bg-white/90 px-2 py-1 rounded-full shadow text-pink-600 font-semibold whitespace-nowrap">
+                        กดดูรูปเพิ่มเติม 💖
+                    </span>
+                    <span class="text-2xl">👇</span>
+                </div>
+
+                <!-- รูป -->
+                <div class="w-32 h-32 rounded-full bg-pink-100 flex-shrink-0 flex items-center justify-center border-4 border-pink-200 overflow-hidden">
+                      <img src="img/S__60309520.jpg"
+                        class="w-full h-full object-cover cursor-pointer hover:scale-110 transition"
+                        onclick="openGallery([
+                            'img/S__60309524.jpg',
+                            'img/S__60309519.jpg',
+                            'img/792429986.994516.mp4',
+                            'img/792429987.366439.mp4',
+                            'img/792429987.582843.mp4',
+                            'img/792429989.055829.mp4',
+                            'img/792429987.141526.mp4',
+                            'img/S__60309515.jpg',
+                            'img/S__60309523.jpg',
+                            'img/S__60309520.jpg'
+                        ], 0)">
+                </div>
+
+                <!-- ข้อความ -->
+                <div class="bg-pink-50 p-6 rounded-2xl shadow-sm border border-pink-100 flex-1">
+                    <h3 class="font-bold text-lg text-pink-700">4 ชวนลูกสาวใครสักคนเดินป่าาา</h3>
+                    <p>"จำได้ไม่เคยลืมมม มือใหม่เดินง่ายๆ!😆 ง่ายกี่โมงเพ่  วันนั้นเป็นวันที่โจ้รู้สึกดีมากกก น้อยคนนะที่จะยอมมาเดินป่าด้วยลำบากก็ลำบาก แต่พรีมเองก็เก่งมากกกเดินไปกลับ 5 โลได้โคตรเก่งเลยวันนั้น"</p>
+                </div>
+            </div>
+
+
+            <div class="flex justify-center pt-8">
+                <button onclick="navigateTo('page5')" class="bg-pink-500 text-white px-8 py-3 rounded-full text-lg shadow-md hover:bg-pink-600 transition">
+                    💞 มีต่อออออ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ หน้าปัจจุบัน -->
+    <section id="page5" class="page flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-pink-50 to-orange-50">
+        <div class="space-y-8 max-w-2xl fade-in">
+            <h2 class="text-4xl font-bold text-orange-400 ">รอวันที่ได้เจออยู่นะ ถ้าได้เจอกันอีกครั้งมีไรจาให้ด้วยแหละะ</h2>
+            <div class="text-xl md:text-2xl space-y-4 text-gray-700">
+                <p>"อยากรู้จักพรีมมากขึ้นกว่านี้อะ ตอนนี้รู้สึกว่ายังรู้จักไม่มากเท่าไรเยย"</p>
+                <p>"โจ้รู้สึกดีกับพรีมจริงๆนะ ถึงจะไม่ได้เจอกันบ่อย แต่แค่ได้คุยได้รู้จักกันมากขึ้นก็รู้สึกดีทุกครั้งเลย ยังอยากรู้จักมากขึ้นกว่านี้อยู่นะ"</p>
+                <p>"ยอมรับเลยว่าเราเจอกันน้อยมาก และเป็นอีกสาเหตุของการ พคส.ที่อาจจะช้าไปหน่อย"</p>
+                <p>"แต่ที่คุยๆมาไม่เคยคิดว่าไม่โอเครเลย รู้สึกดีตลอด"</p>
+                <p>"ถ้าเจอกันมากขึ้นกว่านี้ มีแพลนชวนเที่ยวทำอะไรอีกเยอะเยยย"</p>
+            </div>
+            <button onclick="navigateTo('page6')" class="mt-12 bg-orange-400 text-white px-10 py-4 rounded-full text-xl shadow-lg hover:bg-orange-500 transition-all transform hover:scale-110">
+                💍 แล้วอนาคตล่ะ?
+            </button>
+        </div>
+    </section>
+
+    <!-- 6️⃣ หน้าอนาคต -->
+    <section id="page6" class="page flex-col items-center justify-center p-6 text-center bg-[#0a0a2a] text-white overflow-hidden relative">
+        <!-- Stars background -->
+        <div id="stars" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+        
+        <div class="z-10 space-y-12">
+            <div id="futureText" class="text-2xl md:text-3xl space-y-6 opacity-0 translate-y-10 transition-all duration-1000">
+                <p>"ไม่รู้ว่าอนาคตจะเป็นยังไง"</p>
+                <p>"แต่ตอนนี้ยังอยากไปต่อมากกก"</p>
+                <p>"ยังรอที่จะได้เจออยู่นะะ"</p>
+            </div>
+            
+            <div id="heartBtn" class="opacity-0 scale-50 transition-all duration-1000 delay-1000 cursor-pointer" onclick="navigateTo('page7')">
+                <div class="text-8xl animate-pulse">❤️</div>
+                <p class="mt-4 text-xl">กดตรงนี้สิ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ หน้าสุดท้าย -->
+    <section id="page7" class="page flex-col items-center justify-center p-6 text-center bg-white relative">
+        <div id="finalMessage" class="opacity-0 transition-opacity duration-1000 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-pink-600 mb-6">ไว้มีโอกาสเจอกันเราไปเที่ยวกันนะ</h2>
+            <p class="text-xl md:text-2xl text-gray-600 mb-12">🐰🤍</p>
+            
+            <div class="mt-12 font-handwriting text-3xl text-pink-400">
+            </div>
+
+            <!-- <button onclick="showSurprise()" class="mt-16 text-pink-300 hover:text-pink-500 text-sm underline transition">
+                🎁 ยังไม่หมดนะ
+            </button> -->
+        </div>
+        
+        <!-- Video Modal (Hidden by default) -->
+        <div id="videoModal" class="fixed inset-0 bg-black/90 z-[200] hidden items-center justify-center p-4">
+            <div class="bg-white p-2 rounded-lg max-w-full w-[500px] relative">
+                <button onclick="closeVideo()" class="absolute -top-10 right-0 text-white text-3xl">&times;</button>
+                <div class="aspect-video bg-gray-200 flex items-center justify-center text-gray-500">
+                    <!-- แทนที่ตรงนี้ด้วย <iframe src="URL วิดีโอ"> หรือ <video> -->
+                    <p class="p-4 text-center">ตรงนี้ให้ใส่ลิงก์วิดีโอที่คุณอัดไว้นะคะ 🎥<br><span class="text-xs">(ตัวอย่าง: YouTube Embed หรือ MP4)</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   <div id="galleryModal" class="fixed inset-0 bg-black/90 z-[300] hidden items-center justify-center p-4 flex-col">
+        <span onclick="closeGallery()" class="absolute top-6 right-8 text-white text-4xl cursor-pointer">&times;</span>
+        <button onclick="prevImage()" class="absolute left-6 text-white text-4xl">❮</button>
+        <div id="galleryMediaContainer" class="max-w-full max-h-full flex items-center justify-center"></div>
+        <button onclick="nextImage()" class="absolute right-6 text-white text-4xl">❯</button>
+        <!-- จุดบอกตำแหน่ง -->
+        <div id="dotsContainer" class="flex gap-2 mt-6"></div>
+    </div>
+
+
+    <script>
+        // Global variables
+        let youtubePlayer;
+        let isMusicPlaying = false;
+        let musicInitialized = false;
+
+        // 1. Initialize YouTube Player
+        function onYouTubeIframeAPIReady() {
+            console.log("YouTube API Ready");
+            
+            youtubePlayer = new YT.Player('youtubePlayer', {
+                height: '1',
+                width: '1',
+                videoId: 'okhQzqsNg4c', // YouTube Video ID จากลิงก์ของคุณ
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'disablekb': 1,
+                    'enablejsapi': 1,
+                    'fs': 0,
+                    'iv_load_policy': 3,
+                    'loop': 1,
+                    'modestbranding': 1,
+                    'playlist': 'okhQzqsNg4c', // ทำให้ลูปเฉพาะเพลงนี้
+                    'rel': 0 // ปิดไม่ให้แสดงวิดีโอแนะนำ
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange,
+                    'onError': onPlayerError
+                }
+            });
+        }
+
+        
+
+        let currentGallery = [];
+            let currentIndex = 0;
+
+            function openGallery(images, index = 0) {
+                currentGallery = images;
+                currentIndex = index;
+
+                updateGalleryImage();
+                createDots();
+
+                const modal = document.getElementById('galleryModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeGallery() {
+                const modal = document.getElementById('galleryModal');
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+
+            function updateGalleryImage() {
+                const container = document.getElementById('galleryMediaContainer');
+                container.innerHTML = '';
+
+                const file = currentGallery[currentIndex];
+                const extension = file.split('.').pop().toLowerCase();
+
+                if (['mp4', 'webm', 'ogg'].includes(extension)) {
+                    const video = document.createElement('video');
+                    video.src = file;
+                    video.controls = true;
+                    video.autoplay = true;
+                    video.loop = true; 
+                    video.className = "max-w-full max-h-full rounded-xl shadow-2xl border-4 border-white";
+                    container.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = file;
+                    img.className = "max-w-full max-h-full rounded-xl shadow-2xl border-4 border-white";
+                    container.appendChild(img);
+                }
+
+                updateActiveDot();
+            }
+
+
+
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % currentGallery.length;
+                updateGalleryImage();
+            }
+
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
+                updateGalleryImage();
+            }
+
+            // สร้างจุดตามจำนวนรูป
+            function createDots() {
+                const container = document.getElementById('dotsContainer');
+                container.innerHTML = '';
+
+                currentGallery.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'w-3 h-3 rounded-full bg-white/40 cursor-pointer';
+                    dot.onclick = () => {
+                        currentIndex = i;
+                        updateGalleryImage();
+                    };
+                    container.appendChild(dot);
+                });
+
+                updateActiveDot();
+            }
+
+            function updateActiveDot() {
+                const dots = document.querySelectorAll('#dotsContainer div');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('bg-white', i === currentIndex);
+                    dot.classList.toggle('bg-white/40', i !== currentIndex);
+                });
+            }
+
+
+        function onPlayerReady(event) {
+            console.log("YouTube Player Ready");
+            musicInitialized = true;
+            
+            // ซ่อนโฆษณาและ controls ทั้งหมด
+            event.target.setLoop(true);
+            
+            // ลด volume เบาๆ
+            event.target.setVolume(50);
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data == YT.PlayerState.PLAYING) {
+                isMusicPlaying = true;
+                document.getElementById('musicIcon').innerText = '🔊';
+                console.log("Music is playing");
+            } else if (event.data == YT.PlayerState.PAUSED) {
+                isMusicPlaying = false;
+                document.getElementById('musicIcon').innerText = '🔇';
+                console.log("Music paused");
+            } else if (event.data == YT.PlayerState.ENDED) {
+                // ไม่ควรเกิดขึ้นเพราะตั้งค่า loop ไว้แล้ว
+                youtubePlayer.playVideo();
+            }
+        }
+
+        function onPlayerError(event) {
+            console.error("YouTube Player Error:", event.data);
+            // ถ้ามีปัญหา ให้ซ่อนปุ่มควบคุม
+            document.getElementById('musicToggle').style.display = 'none';
+        }
+
+        let pageHistory = [];
+
+
+        function navigateTo(pageId) {
+
+            const activePage = document.querySelector('.page.active');
+
+            if (activePage && activePage.id !== pageId) {
+                pageHistory.push(activePage.id);
+            }
+
+            // ซ่อนทุกหน้า
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // แสดงหน้าที่เลือก
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+
+            // 🔥 รีเซ็ต scroll ทั้งหน้าเว็บ
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            // คุมปุ่มย้อนกลับ
+            const backBtn = document.getElementById('backBtn');
+            if (pageHistory.length === 0) {
+                backBtn.classList.add('hidden');
+            } else {
+                backBtn.classList.remove('hidden');
+            }
+
+            // ===== logic เฉพาะหน้า =====
+            if (pageId === 'page2') {
+                startTypewriter();
+                if (musicInitialized && youtubePlayer && !isMusicPlaying) {
+                    setTimeout(() => {
+                        youtubePlayer.playVideo();
+                        document.getElementById('musicIcon').innerText = '🔊';
+                        isMusicPlaying = true;
+                    }, 500);
+                }
+            }
+
+            if (pageId === 'page6') {
+                createStars();
+                setTimeout(() => {
+                    document.getElementById('futureText').classList.add('opacity-100', 'translate-y-0');
+                    document.getElementById('heartBtn').classList.add('opacity-100', 'scale-100');
+                }, 500);
+            }
+
+            if (pageId === 'page7') {
+                setTimeout(() => {
+                    document.getElementById('finalMessage').classList.add('opacity-100');
+                    startHeartRain();
+                }, 1000);
+            }
+        }
+
+       function goBack() {
+    if (pageHistory.length === 0) return;
+
+    const previousPage = pageHistory.pop();
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(previousPage).classList.add('active');
+
+    if (pageHistory.length === 0) {
+        document.getElementById('backBtn').classList.add('hidden');
+    }
+}
+
+
+        // 3. Music Control
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+
+        musicToggle.addEventListener('click', () => {
+            if (!musicInitialized || !youtubePlayer) return;
+            
+            if (isMusicPlaying) {
+                youtubePlayer.pauseVideo();
+                musicIcon.innerText = '🔇';
+                isMusicPlaying = false;
+            } else {
+                youtubePlayer.playVideo();
+                musicIcon.innerText = '🔊';
+                isMusicPlaying = true;
+            }
+        });
+
+        let typingTimeout = null;
+
+
+       function startTypewriter() {
+
+            // const text = "\n\nโจ้รู้สึกดีกับพรีมจริงๆนะ ถึงจะไม่ได้เจอกันบ่อย แต่แค่ได้คุยได้รู้จักกันมากขึ้นก็รู้สึกดีทุกครั้งเลย ยังอยากรู้จักมากขึ้นกว่านี้อยู่นะ";
+            const text = "\n\nเสียดายจังงง วาเลนไทน์ปีนี้อดชวนพรีมเที่ยวเยยย ไม่เป็นไรอย่างน้อยก็ยังมีของขวัญเล็กๆน้อยๆที่ไว้ให้ย้อนหลังอยู่ รวมเว็บนี้ด้วยตั้งใจทำขึ้นให้เฉพราะเลยยย";
+
+            const container = document.getElementById('typewriter');
+
+            // 🔥 หยุด timeout เก่าก่อน
+            if (typingTimeout) {
+                clearTimeout(typingTimeout);
+                typingTimeout = null;
+            }
+
+            container.innerHTML = '';
+            document.getElementById('btn2').classList.replace('opacity-100', 'opacity-0');
+
+            let i = 0;
+
+            function type() {
+                if (i < text.length) {
+
+                    if (text[i] === '\n') {
+                        container.innerHTML += '<br>';
+                    } else {
+                        container.innerHTML += text[i];
+                    }
+
+                    i++;
+                    typingTimeout = setTimeout(type, 80);
+
+                } else {
+                    document.getElementById('btn2').classList.replace('opacity-0', 'opacity-100');
+                }
+            }
+
+            type();
+        }
+
+
+        // 5. Interactive Reason Boxes
+        function openBox(element, reason) {
+            element.innerHTML = `<span class="text-lg text-gray-700 animate-pulse px-2">${reason}</span>`;
+            element.classList.remove('border-dashed');
+            element.classList.add('border-solid', 'bg-pink-50');
+            
+            // Create mini hearts
+            for(let i=0; i<5; i++) {
+                const h = document.createElement('div');
+                h.className = 'heart';
+                h.innerHTML = '💗';
+                h.style.left = (element.offsetLeft + (Math.random() * element.offsetWidth)) + 'px';
+                h.style.top = (element.offsetTop) + 'px';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 3000);
+            }
+        }
+
+        // 6. Stars for Future Page
+        function createStars() {
+            const container = document.getElementById('stars');
+            container.innerHTML = '';
+            for(let i=0; i<100; i++) {
+                const star = document.createElement('div');
+                star.className = 'absolute bg-white rounded-full opacity-0 animate-pulse';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random();
+                container.appendChild(star);
+            }
+        }
+
+        // 7. Final Heart Rain
+        function startHeartRain() {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.className = 'heart text-2xl';
+                h.innerHTML = ['💖', '💝', '🌸', '🤍', '💗'][Math.floor(Math.random() * 5)];
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.top = '100vh';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 3000);
+            }, 300);
+        }
+
+        // 8. Surprise Video Modal
+        function showSurprise() {
+            document.getElementById('videoModal').classList.replace('hidden', 'flex');
+        }
+        
+        function closeVideo() {
+            document.getElementById('videoModal').classList.replace('flex', 'hidden');
+        }
+
+        // 9. Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // เริ่มต้นเตรียม YouTube Player
+            console.log("Love Website Loaded");
+            
+            // รอให้ YouTube API พร้อม
+            if (typeof YT !== 'undefined' && YT.loaded) {
+                onYouTubeIframeAPIReady();
+            }
+        });
+
+    </script>
+</body>
+</html>
